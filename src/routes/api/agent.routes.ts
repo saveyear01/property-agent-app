@@ -14,6 +14,21 @@ const list = (req: Request, res: Response) => {
     
 }
 
+const retrieve = (req: Request, res: Response) => {
+    try {
+        const agent = getAgentById(req.params.id as string);
+        
+        // Check if agent exists
+        if (!agent) {
+            return res.status(404).json({ message: "Agent not found", data: null });
+        }
+
+        res.status(200).json({ message: "Agent retrieved", data: agent });
+    } catch (err: any) {
+        res.status(500).json({ message: err.message || "Failed to retrieve agent", data: null });
+    }
+}
+
 
 const create = (req: Request, res: Response) => {
     const errors = validationResult(req);
@@ -41,5 +56,6 @@ const update = (req: Request, res: Response) => {
 export default {
     list,
     create,
-    update
+    update,
+    retrieve
 }

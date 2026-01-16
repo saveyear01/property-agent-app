@@ -1,4 +1,4 @@
-import { getAllAgents, createAgent, updateAgent, getAgentById, deleteAgent } from '@/services/agent.service';
+import { getAllAgents, createAgent, updateAgent, getAgentById, deleteAgent, getAgentByEmail } from '@/services/agent.service';
 import { Request, Response } from 'express';
 import { validationResult } from 'express-validator';
 
@@ -37,7 +37,13 @@ const create = (req: Request, res: Response) => {
     }
     
     try {
-        const agent = createAgent(req.body);
+        // Check if agent with email already exists
+        const existingAgent = getAgentByEmail(req.body.email);
+        
+        // If agent with email already exists, update it
+        // Otherwise, create a new agent
+        const agent = existingAgent ? updateAgent(existingAgent.id, req.body) : createAgent(req.body);
+        
         res.status(201).json({ message: "Agent created", data: agent });
     } catch (err: any) {
         res.status(500).json({ message: err.message || "Failed to create agent", data: null });

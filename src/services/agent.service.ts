@@ -17,6 +17,10 @@ export const getAgentIndexById = (id: string): number => {
     return agentIndex;
 }
 
+export const getAgentByEmail = (email: string): Agent | undefined => {
+    return agentsData.find((agent) => agent.email === email);
+}
+
 export const createAgent = (data: CreateAgentPayload): Agent => {
     const newAgent: Agent = {
         id: randomUUID(),

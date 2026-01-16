@@ -43,8 +43,8 @@ const create = (req: Request, res: Response) => {
         // If agent with email already exists, update it
         // Otherwise, create a new agent
         const agent = existingAgent ? updateAgent(existingAgent.id, req.body) : createAgent(req.body);
-        
-        res.status(201).json({ message: "Agent created", data: agent });
+
+        res.status(201).json({ message: `Agent ${existingAgent ? "updated" : "created"}`, data: agent });
     } catch (err: any) {
         res.status(500).json({ message: err.message || "Failed to create agent", data: null });
     }

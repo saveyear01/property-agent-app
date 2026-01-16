@@ -10,6 +10,11 @@ const apiRoutes: Route[] = [
         handler: agentRoutes.list,
     },
     {
+        method: "get",
+        path: "/agents/:id",
+        handler: agentRoutes.retrieve,
+    },
+    {
         method: "post",
         path: "/agents",
         middlewares: [createAgentValidator],
@@ -19,6 +24,11 @@ const apiRoutes: Route[] = [
         method: "put",
         path: "/agents/:id",
         handler: agentRoutes.update,
+    },
+    {
+        method: "delete",
+        path: "/agents/:id",
+        handler: agentRoutes.destroy,
     }
 ];
 

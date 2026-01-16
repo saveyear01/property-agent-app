@@ -1,4 +1,4 @@
-import { getAllAgents, createAgent, updateAgent, getAgentById } from '@/services/agent.service';
+import { getAllAgents, createAgent, updateAgent, getAgentById, deleteAgent } from '@/services/agent.service';
 import { Request, Response } from 'express';
 import { validationResult } from 'express-validator';
 
@@ -53,9 +53,19 @@ const update = (req: Request, res: Response) => {
     }
 }
 
+const destroy = (req: Request, res: Response) => {
+    try {
+        deleteAgent(req.params.id as string);
+        res.status(200).json({ message: "Agent deleted", data: null });
+    } catch (err: any) {
+        res.status(500).json({ message: err.message || "Failed to delete agent", data: null });
+    }
+}
+
 export default {
     list,
     create,
     update,
-    retrieve
+    retrieve,
+    destroy
 }

@@ -11,6 +11,12 @@ export function getAgentById(id: string): Agent | undefined {
     return agentsData.find((agent) => agent.id === id);
 }
 
+export const getAgentIndexById = (id: string): number => {
+    const agentIndex = agentsData.findIndex((agent) => agent.id === id);
+
+    return agentIndex;
+}
+
 export const createAgent = (data: CreateAgentPayload): Agent => {
     const newAgent: Agent = {
         id: randomUUID(),
@@ -27,13 +33,8 @@ export const createAgent = (data: CreateAgentPayload): Agent => {
 };
 
 export const updateAgent = (id: string, data: CreateAgentPayload): Agent => {
-    
-    // Check if agent exists
-    if (!getAgentById(id)) {
-        throw new Error("Agent not found");
-    }
+    const agentIndex = getAgentIndexById(id);
 
-    const agentIndex = agentsData.findIndex((agent) => agent.id === id);
     if (agentIndex === -1) {
         throw new Error("Agent not found");
     }
@@ -41,10 +42,22 @@ export const updateAgent = (id: string, data: CreateAgentPayload): Agent => {
     const updatedAgent: Agent = {
         ...agentsData[agentIndex],
         ...data,
+        id,
         updatedAt: new Date()
     };
 
     agentsData[agentIndex] = updatedAgent;
     return updatedAgent;
+};
+
+export const deleteAgent = (id: string) => {
+    const agentIndex = getAgentIndexById(id);
+    
+    // Check if agent exists
+    if (agentIndex === -1) {
+        throw new Error("Agent not found");
+    }
+
+    agentsData.splice(agentIndex, 1);
 };
 

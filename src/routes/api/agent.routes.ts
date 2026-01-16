@@ -1,4 +1,4 @@
-import { getAllAgents, createAgent } from '@/services/agent.service';
+import { getAllAgents, createAgent, updateAgent, getAgentById } from '@/services/agent.service';
 import { Request, Response } from 'express';
 import { validationResult } from 'express-validator';
 
@@ -24,12 +24,22 @@ const create = (req: Request, res: Response) => {
     try {
         const agent = createAgent(req.body);
         res.status(201).json({ message: "Agent created", data: agent });
-    } catch (err) {
-        res.status(500).json({ message: "Failed to create agent", data: null });
+    } catch (err: any) {
+        res.status(500).json({ message: err.message || "Failed to create agent", data: null });
+    }
+}
+
+const update = (req: Request, res: Response) => {
+    try {
+        const agent = updateAgent(req.params.id as string, req.body);
+        res.status(200).json({ message: "Agent updated", data: agent });
+    } catch (err: any) {
+        res.status(500).json({ message: err.message || "Failed to update agent", data: null });
     }
 }
 
 export default {
     list,
-    create
+    create,
+    update
 }

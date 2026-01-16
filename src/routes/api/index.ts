@@ -14,6 +14,11 @@ const apiRoutes: Route[] = [
         path: "/agents",
         middlewares: [createAgentValidator],
         handler: agentRoutes.create,
+    },
+    {
+        method: "put",
+        path: "/agents/:id",
+        handler: agentRoutes.update,
     }
 ];
 

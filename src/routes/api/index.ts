@@ -1,3 +1,4 @@
+import { createAgentValidator } from "@/validators/agent.validator";
 import agentRoutes from "./agent.routes";
 import { Route } from "@/types/routes";
 
@@ -8,6 +9,12 @@ const apiRoutes: Route[] = [
         path: "/agents",
         handler: agentRoutes.list,
     },
+    {
+        method: "post",
+        path: "/agents",
+        middlewares: [createAgentValidator],
+        handler: agentRoutes.create,
+    }
 ];
 
 export default apiRoutes

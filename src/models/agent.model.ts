@@ -7,3 +7,11 @@ export interface Agent {
   createdAt: Date;
   updatedAt: Date;
 }
+
+
+export interface CreateAgentPayload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  mobileNumber?: string;
+}
